@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GK Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MENU LATERAL -->
+<aside class="sidebar" id="sidebar">
+    <button class="close-btn" onclick="toggleMenu()">✕</button>
+    <h2>Menu</h2>
+    <a href="#">Início</a>
+    <a href="#">Jogos</a>
+    <a href="#">Ofertas</a>
+    <a href="#">Biblioteca</a>
+</aside>
+
+<!-- CARRINHO -->
+<aside class="cart" id="cart">
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+    <h2>Carrinho</h2>
+    <div id="cartItems">Vazio</div>
+</aside>
+
+<header class="topbar">
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img src="logo.png" alt="logo" class="logo-img">
+        <span>GK</span>Store
+    </div>
+
+    <nav>
+        <a href="#">Início</a>
+        <a href="#">Jogos</a>
+        <a href="#">Ofertas</a>
+        <a href="#">Biblioteca</a>
+    </nav>
+
+    <button class="cart-btn" onclick="toggleCart()">🛒</button>
+
+</header>
+
+<section class="banner">
+    <div class="banner-content fade-up">
+        <h2>Descubra novos mundos</h2>
+        <p>Jogos premium, promoções exclusivas</p>
+        <button>Explorar agora</button>
+    </div>
+</section>
+
+<section class="container">
+<h2 class="section-title fade-up">Populares</h2>
+
+<div class="grid">
+
+<div class="card fade-up">
+<img src="https://picsum.photos/300/200">
+<h3>God of War ragnarok</h3>
+<button onclick="addCart('God of War ragnarok')">Adicionar</button>
+</div>
+
+<div class="card fade-up">
+<img src="https://picsum.photos/301/200">
+<h3>Minecraft</h3>
+<button onclick="addCart('Minecraft')">Adicionar</button>
+</div>
+
+<div class="card fade-up">
+<img src="https://picsum.photos/302/200">
+<h3>FC 2026</h3>
+<button onclick="addCart('FC 2026')">Adicionar</button>
+</div>
+
+</div>
+</section>
+
+<script>
+function toggleMenu(){
+document.getElementById("sidebar").classList.toggle("active")
+}
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active")
+}
+
+function addCart(nome){
+let cart = document.getElementById("cartItems")
+if(cart.innerHTML=="Vazio") cart.innerHTML=""
+cart.innerHTML += `<p>${nome}</p>`
+}
+</script>
+
+</body>
+</html>
